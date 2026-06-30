@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Island</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="island" class="island compact">
+    
+    <!-- ─── Notification Banner (overlays all states) ──── -->
+    <div class="notification-banner" id="notificationBanner">
+      <span class="notif-icon" id="notifIcon">🎵</span>
+      <div class="notif-content">
+        <span class="notif-title" id="notifTitle">Title</span>
+        <span class="notif-subtitle" id="notifSubtitle">Subtitle</span>
+      </div>
+    </div>
+
+    <!-- ─── Compact View ─────────────────────────────────── -->
+    <div class="island-compact">
+      <div class="compact-left">
+        <div class="music-indicator" id="musicIndicator">
+          <div class="bar bar-1"></div>
+          <div class="bar bar-2"></div>
+          <div class="bar bar-3"></div>
+          <div class="bar bar-4"></div>
+        </div>
+        <span class="compact-time" id="compactTime">--:--</span>
+      </div>
+      <div class="compact-right">
+        <div class="battery-compact" id="batteryCompact">
+          <div class="battery-icon-mini">
+            <div class="battery-level-mini" id="batteryLevelMini"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Expanded View ────────────────────────────────── -->
+    <div class="island-expanded">
+      <div class="expanded-content">
+        <div class="album-art-container" id="albumArtContainer">
+          <img class="album-art" id="albumArt" src="" alt="">
+          <div class="album-art-placeholder" id="albumArtPlaceholder">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="3" fill="rgba(255,255,255,0.4)"/>
+              <path d="M12 2C12 2 12 8 12 12" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+        <div class="track-info">
+          <div class="track-name" id="trackName">Not Playing</div>
+          <div class="artist-name" id="artistName">—</div>
+        </div>
+        <div class="media-controls">
+          <button class="control-btn" data-action="previous" aria-label="Previous">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+          <button class="control-btn play-btn" data-action="playpause" aria-label="Play/Pause">
+            <svg class="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="white">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg class="pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="white">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+          <button class="control-btn" data-action="next" aria-label="Next">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- ─── Full View ────────────────────────────────────── -->
+    <div class="island-full">
+      <div class="full-now-playing">
+        <div class="full-album-art-container">
+          <img class="full-album-art" id="fullAlbumArt" src="" alt="">
+          <div class="full-album-art-placeholder" id="fullAlbumArtPlaceholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="3" fill="rgba(255,255,255,0.4)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="full-track-details">
+          <div class="full-track-name" id="fullTrackName">Not Playing</div>
+          <div class="full-artist-name" id="fullArtistName">—</div>
+          <div class="full-progress-container">
+            <div class="full-progress-bar">
+              <div class="full-progress-fill" id="fullProgressFill"></div>
+            </div>
+            <div class="full-time-labels">
+              <span id="fullTimeElapsed">0:00</span>
+              <span id="fullTimeRemaining">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="full-media-controls">
+        <button class="full-control-btn" data-action="previous" aria-label="Previous">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+        <button class="full-control-btn full-play-btn" data-action="playpause" aria-label="Play/Pause">
+          <svg class="play-icon" width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg class="pause-icon" width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+        <button class="full-control-btn" data-action="next" aria-label="Next">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="info-row">
+        <div class="info-card timer-card" id="timerCard">
+          <div class="info-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8"/>
+              <path d="M12 9v4l2 2"/>
+              <path d="M12 5V3"/>
+              <path d="M10 3h4"/>
+            </svg>
+          </div>
+          <div class="info-card-content">
+            <span class="info-card-label">Timer</span>
+            <span class="info-card-value" id="timerValue">Set Timer</span>
+          </div>
+          <div class="timer-progress-ring" id="timerRing">
+            <svg viewBox="0 0 36 36">
+              <path class="timer-ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path class="timer-ring-fill" id="timerRingFill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="info-card battery-card">
+          <div class="info-card-icon battery-icon-full">
+            <div class="battery-body">
+              <div class="battery-fill" id="batteryFill"></div>
+            </div>
+            <div class="battery-cap"></div>
+          </div>
+          <div class="info-card-content">
+            <span class="info-card-label" id="batteryLabel">Battery</span>
+            <span class="info-card-value" id="batteryValue">--%</span>
+          </div>
+        </div>
+
+        <div class="info-card date-card">
+          <div class="info-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="info-card-content">
+            <span class="info-card-label" id="dateLabel">Today</span>
+            <span class="info-card-value" id="dateValue">--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timer preset overlay -->
+  <div class="timer-overlay" id="timerOverlay">
+    <div class="timer-presets">
+      <button class="timer-preset-btn" data-seconds="60">1 min</button>
+      <button class="timer-preset-btn" data-seconds="180">3 min</button>
+      <button class="timer-preset-btn" data-seconds="300">5 min</button>
+      <button class="timer-preset-btn" data-seconds="600">10 min</button>
+      <button class="timer-preset-btn" data-seconds="900">15 min</button>
+      <button class="timer-preset-btn" data-seconds="1800">30 min</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

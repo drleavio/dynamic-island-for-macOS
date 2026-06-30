@@ -1,0 +1,46 @@
+{
+  "name": "dynamic-island-mac",
+  "version": "1.0.0",
+  "description": "iPhone-style Dynamic Island for macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx electron .",
+    "dev": "npx electron . --dev",
+    "build": "electron-builder --mac"
+  },
+  "author": "Rahul Sharma",
+  "license": "MIT",
+  "build": {
+    "appId": "com.rahulsharma.dynamic-island",
+    "productName": "Dynamic Island",
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.utilities"
+    },
+    "dmg": {
+      "title": "Dynamic Island",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "node_modules/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.15.3"
+  }
+}
